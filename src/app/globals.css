@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a #0d0d0d;
+}
+
+body {
+  font-family: var(--font-jetbrains-mono), monospace;
+  background: #0d0d0d;
+  color: #e2e8f0;
+}
+
+::selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #fff;
+}
+
+/* Minimal animations — only when user allows motion */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
+}
